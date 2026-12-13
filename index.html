@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>چت درباره بازی</title>
+<style>
+body{font-family:sans-serif;max-width:600px;margin:20px auto}
+#log{border:1px solid #ccc;height:400px;overflow:auto;padding:10px}
+.me{color:#06c}.kian{color:#c60}.sara{color:#080}
+</style>
+</head>
+<body>
+<h2>چت با کیان و سارا</h2>
+<select id="who"><option value="kian">کیان (شوخ)</option><option value="sara">سارا (جدی)</option></select>
+<div id="log"></div>
+<input id="msg" style="width:75%" placeholder="پیامت را بنویس">
+<button onclick="send()">ارسال</button>
+<script>
+const names={kian:'کیان',sara:'سارا'};
+async function send(){
+ const m=document.getElementById('msg').value;
+ const who=document.getElementById('who').value;
+ if(!m)return;
+ const log=document.getElementById('log');
+ log.innerHTML+='<p class="me">تو: '+m+'</p>';
+ document.getElementById('msg').value='';
+ const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m,who:who})});
+ const d=await r.json();
+ log.innerHTML+='<p class="'+who+'">'+names[who]+': '+d.reply+'</p>';
+ log.scrollTop=log.scrollHeight;
+}
+</script>
+</body>
+</html>
